@@ -1,0 +1,36 @@
+{
+  "name": "faktoorsaz",
+  "version": "1.0.0",
+  "description": "PWA Invoice Generator - فاکتورساز | مدیریت فاکتورها با پشتیبانی آفلاین",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python -m http.server 8000",
+    "serve:3000": "python -m http.server 3000",
+    "test": "echo \"Open test.html in browser\""
+  },
+  "keywords": [
+    "invoice",
+    "faktoorsaz",
+    "فاکتورساز",
+    "PWA",
+    "persian",
+    "فارسی",
+    "offline",
+    "indexeddb",
+    "accounting",
+    "حسابداری"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR-USERNAME/faktoorsaz.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR-USERNAME/faktoorsaz/issues"
+  },
+  "homepage": "https://github.com/YOUR-USERNAME/faktoorsaz#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

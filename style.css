@@ -1,0 +1,491 @@
+@font-face{font-family:Vazir;src:url(fonts/Vazirmatn-Regular.woff2);font-weight:400}
+@font-face{font-family:Vazir;src:url(fonts/Vazirmatn-Medium.woff2);font-weight:500}
+@font-face{font-family:Vazir;src:url(fonts/Vazirmatn-Bold.woff2);font-weight:700}
+:root{--p:#0f766e;--p2:#14b8a6;--bg:#f1f5f4;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--red:#dc2626;--ok:#16a34a;--warn:#d97706;--line:#e2e8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Vazir,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--p);color:#fff;display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+header h1{font-size:18px;margin:0;flex:1;font-weight:700}
+#back{background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:0 6px;font-family:inherit}
+#topact button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-family:inherit;font-size:14px}
+main{padding:14px;max-width:720px;margin:auto}
+#tabs{position:fixed;bottom:0;inset-inline:0;display:flex;background:#fff;border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+#tabs a{flex:1;text-align:center;text-decoration:none;color:var(--mu);font-size:11px;padding:7px 0 6px}
+#tabs a i{display:block;font-style:normal;font-size:20px;filter:grayscale(1);opacity:.7}
+#tabs a.on{color:var(--p);font-weight:700}#tabs a.on i{filter:none;opacity:1}
+#fab{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));inset-inline-start:18px;width:56px;height:56px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:32px;box-shadow:0 6px 16px rgba(15,118,110,.45);z-index:6}
+.card{background:var(--card);border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.item{display:block;color:inherit;text-decoration:none}
+.sub{color:var(--mu);font-size:13px;margin-top:3px}
+.big{font-weight:700;font-size:16px}
+.badge{font-size:12px;padding:2px 9px;border-radius:99px;background:#e2e8f0;color:#334155}
+.badge.paid{background:#dcfce7;color:#166534}.badge.unpaid{background:#fee2e2;color:#991b1b}.badge.part{background:#fef3c7;color:#92400e}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx);margin-top:4px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--p2);border-color:transparent}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:16px;font-weight:500;background:var(--p);color:#fff;text-align:center;text-decoration:none}
+.btn.sec{background:#e2e8f0;color:var(--tx)}.btn.red{background:#fee2e2;color:var(--red)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.search{margin:0 0 12px;background:#fff}
+.empty{text-align:center;color:var(--mu);padding:50px 10px}.empty b{display:block;font-size:40px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat{background:var(--card);border-radius:14px;padding:12px}.stat small{color:var(--mu)}.stat div{font-weight:700;font-size:16px;margin-top:4px}
+.stat.hl{background:var(--p);color:#fff}.stat.hl small{color:#ccfbf1}
+.line{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;background:#fafafa}
+.line .x{background:none;border:0;color:var(--red);font-size:20px}
+.tot div{display:flex;justify-content:space-between;padding:5px 0}.tot .gt{font-weight:700;font-size:17px;border-top:2px solid var(--bd);margin-top:4px;padding-top:9px;color:var(--p)}
+.words{color:var(--mu);font-size:12px;text-align:center;margin-top:4px}
+.bar{height:10px;background:var(--p2);border-radius:6px;margin-top:6px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none;align-items:flex-end}
+.dlg>div{background:#fff;width:100%;max-height:85dvh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;max-width:720px;margin:auto}
+.dlg h3{margin:0 0 14px;color:var(--tx);font-size:18px}
+.dlg .card{margin-bottom:12px}
+.dlg .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dlg .btn{margin:0;padding:12px}
+h3{margin:4px 0 12px}
+/* برگه‌ی فاکتور */
+.sheet{position:relative;background:#fff;border-radius:6px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:13px}
+.sheet .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:3px solid var(--p);padding-bottom:10px;margin-bottom:10px;gap:10px}
+.sheet .hd>*{min-width:0}
+.sheet .bsm{text-align:center;font-size:14px;font-weight:700;margin-bottom:8px}
+.sheet .ttl{font-size:20px;font-weight:700;text-align:center;line-height:1.4;color:var(--p);white-space:nowrap}
+.sheet .hd img{max-height:46px;max-width:80px}.sheet h2{margin:0 0 4px;font-size:17px;color:var(--p)}
+.sheet .meta{text-align:left;justify-self:end;line-height:1.9;white-space:nowrap}
+.sheet .parties{background:#f1f5f4;border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.65}
+.sheet table{width:100%;border-collapse:collapse;margin-bottom:10px}
+.sheet th{background:var(--p);color:#fff;padding:5px 4px;font-weight:500;font-size:12px}
+.sheet td{padding:4px 4px;border-bottom:1px solid var(--bd);text-align:center}.sheet td:nth-child(2){text-align:right}
+.sheet .sum{margin-inline-start:auto;width:60%;min-width:220px}.sheet .sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sheet .sum .gt{font-weight:700;background:#f0f5f4;padding:6px;border-radius:6px;margin-top:4px}
+.sheet .ft{margin-top:8px;color:var(--mu);font-size:12px;line-height:1.8}
+.sheet tbody tr:nth-child(even){background:#f8fafc}
+.sheet .stamp{position:absolute;top:110px;left:18px;transform:rotate(-12deg);border:3px solid;border-radius:6px;padding:2px 10px;font-weight:700;font-size:18px;opacity:.75;pointer-events:none}
+.sheet .stamp[hidden]{display:none}
+.sheet .wm{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:55%;max-height:50%;object-fit:contain;opacity:.08;filter:grayscale(1);pointer-events:none}
+.sheet .sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;text-align:center;font-size:12px}
+.sheet .sign>div{border-top:1px solid #777;min-height:82px;padding-top:4px;display:flex;flex-direction:column}
+.sheet .sign .st{font-weight:700;margin-bottom:4px}
+.sheet .sign .sims{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:48px}
+.sheet .sign img.stp{max-height:56px;max-width:46%;object-fit:contain}
+.sheet .sign img.si{max-height:50px;max-width:46%;object-fit:contain}
+.stamp.paid{color:var(--ok)}.stamp.unpaid{color:var(--red)}.stamp.part{color:var(--warn)}
+@media print{body{background:#fff;padding:0}header,#tabs,#fab,.noprint,#toast{display:none!important}main{padding:0;max-width:none}.sheet{box-shadow:none;padding:0}@page{margin:12mm}}
+
+select{padding:12px;border:1px solid #cfd8dc;border-radius:12px;font:inherit;background:#fff;margin-bottom:10px}
+
+/* ---- اصلاحات ---- */
+input,select,textarea{font-size:16px}
+.dlg>div{max-height:85dvh}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===================== PDF و پیش‌نمایش ===================== */
+.sheet.pdfmode{min-height:1123px;box-shadow:none;border-radius:0;font-size:13.5px}
+.sws{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cbd5e1;padding:0}
+.sw.on{box-shadow:0 0 0 3px #0f172a}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{border:2px solid var(--bd);border-radius:12px;padding:6px;background:#fff}
+.tile.on{border-color:var(--p)}
+.pv{overflow:hidden;border-radius:6px;background:#eef1f0;position:relative}
+.pvi{width:380px;transform-origin:top right;pointer-events:none}
+.pvi .sheet{box-shadow:none;border-radius:0}
+.tn{text-align:center;font-size:13px;margin-top:6px}
+
+.sheet .stamp{z-index:3}
+
+/* ===================== سه طرح شاخص ===================== */
+.sheet .dc{display:none}
+
+/* --- پوستر --- */
+.tpl-poster{padding:0 24px;overflow:hidden;display:flex;flex-direction:column}
+.tpl-poster .dc{display:block;position:absolute;left:0;right:0;top:0;height:230px;overflow:hidden;background:linear-gradient(115deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 62%),var(--p)}
+.tpl-poster .dc .bgno{position:absolute;left:14px;bottom:-22px;font-size:112px;line-height:1;font-weight:800;color:#fff;opacity:.2}
+.tpl-poster .dc .stub{display:none}
+.tpl-poster .hd h2{color:#fff;font-size:22px}
+.tpl-poster .hd img{background:#fff;border-radius:12px;padding:5px}
+.tpl-poster .parties{background:none;border:0;border-bottom:1px solid #e5e7eb;border-radius:0;padding:0 0 12px;font-size:14px}
+.tpl-poster th{background:none;color:#6b7280;font-weight:500;border-bottom:2px solid #111}
+.tpl-poster td{border-bottom:1px solid #eee}
+.tpl-poster td:first-child{color:var(--p);font-weight:800}
+.tpl-poster td:last-child{font-weight:700}
+.tpl-poster tbody tr:nth-child(even){background:none}
+.tpl-poster .sum{width:100%;margin:6px 0}
+.tpl-poster .sum .gt{flex-direction:column;align-items:center;background:none;border-top:4px solid var(--p);border-radius:0;margin-top:6px;padding:8px 0 2px;color:var(--p)}
+.tpl-poster .sum .gt span:first-child{font-size:12px;color:#6b7280;font-weight:500}
+.tpl-poster .sum .gt span:last-child{font-size:28px;font-weight:800;line-height:1.3}
+.tpl-poster .words{font-size:13px}
+.tpl-poster .stamp{top:196px}
+.tpl-poster .ft{padding-bottom:22px}
+.tpl-poster::after{content:"";display:block;flex:none;height:12px;margin:auto -24px 0;background:linear-gradient(115deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 62%),var(--p)}
+
+/* --- کوپن: دنباله‌ی جداشدنی با مبلغ عمودی --- */
+.tpl-coupon{padding:18px 22px 18px 158px;overflow:hidden;border:1px solid #d5dbe5}
+.tpl-coupon .dc{display:block;position:absolute;left:0;top:0;bottom:0;width:132px;background:linear-gradient(160deg,rgba(255,255,255,.18) 0%,rgba(0,0,0,.22) 100%),var(--p);border-right:2px dashed #fff;box-sizing:content-box}
+.tpl-coupon .dc .bgno{position:absolute;top:20px;left:0;width:132px;text-align:center;font-size:30px;font-weight:800;color:#fff}
+.tpl-coupon .dc .stub{position:absolute;top:50%;left:50%;width:300px;margin-left:-150px;margin-top:-30px;text-align:center;color:#fff;transform:rotate(-90deg)}
+.tpl-coupon .dc .stub small{display:block;font-size:12px;opacity:.85}
+.tpl-coupon .dc .stub b{display:block;font-size:27px;font-weight:800;line-height:1.3}
+.tpl-coupon::before,.tpl-coupon::after{content:"";position:absolute;left:119px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #d5dbe5}
+.tpl-coupon::before{top:-14px}
+.tpl-coupon::after{bottom:-14px}
+.tpl-coupon .hd{border-bottom:2px solid var(--p)}
+.tpl-coupon .hd h2{font-size:20px;color:#111827}
+.tpl-coupon .parties{background:#f1f4f8;border-radius:8px}
+.tpl-coupon th{background:#e9eef4;color:#334155;font-weight:700}
+.tpl-coupon td{border-bottom:1px dotted #aab4c2}
+.tpl-coupon tbody tr:nth-child(even){background:none}
+.tpl-coupon .sum .gt{background:none;border-top:2px dashed var(--p);border-radius:0;color:var(--p);font-size:16px}
+.tpl-coupon .stamp{top:205px;left:150px}
+.tpl-coupon .ft::after{content:"";display:block;height:26px;margin-top:8px;background-image:linear-gradient(90deg,#111 0px,#111 2px,transparent 2px,transparent 5px,#111 5px,#111 6px,transparent 6px,transparent 7px,#111 7px,#111 11px,transparent 11px,transparent 13px,#111 13px,#111 14px,transparent 14px,transparent 17px,#111 17px,#111 19px,transparent 19px,transparent 20px,#111 20px,#111 21px,transparent 21px,transparent 23px,#111 23px,#111 26px,transparent 26px,transparent 27px,#111 27px,#111 29px,transparent 29px,transparent 33px,#111 33px,#111 34px,transparent 34px,transparent 35px,#111 35px,#111 37px,transparent 37px,transparent 40px,#111 40px,#111 41px,transparent 41px,transparent 43px);background-size:44px 100%;background-repeat:repeat-x}
+
+/* ===================== سه طرح شاخص دوم ===================== */
+.sheet .dc i{display:none}
+
+/* --- نئو‌بروتال: خط ضخیم مشکی، سایه‌ی سخت، نوار هشدار --- */
+.tpl-brutal{background:#fff;color:#111;padding:32px 24px;overflow:hidden}
+.tpl-brutal::before,.tpl-brutal::after{content:"";position:absolute;left:0;right:0;height:16px;background-color:#fde047;background-image:linear-gradient(135deg,#111 25%,transparent 25%,transparent 50%,#111 50%,#111 75%,transparent 75%);background-size:24px 24px}
+.tpl-brutal::before{top:0}
+.tpl-brutal::after{bottom:0}
+.tpl-brutal .hd{border:0;border-bottom:4px solid #111;padding-bottom:8px;margin-bottom:10px;align-items:center}
+.tpl-brutal .hd h2{color:#111;font-size:23px;font-weight:700}
+.tpl-brutal .hd img{border:3px solid #111;background:#fff;padding:3px}
+.tpl-brutal .parties{background:#fff;border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111;padding:6px 12px;margin:0 0 14px 6px}
+.tpl-brutal table{border:3px solid #111}
+.tpl-brutal th{background:#111;color:#fff;font-weight:700;border:0}
+.tpl-brutal td{border:2px solid #111}
+.tpl-brutal td:first-child{background:var(--p);color:#fff;font-weight:700}
+.tpl-brutal tbody tr:nth-child(even){background:#f4f4f4}
+.tpl-brutal .sum .gt{background:var(--p);color:#fff;border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111;padding:8px 14px;font-size:17px;margin:8px 6px 10px 0}
+.tpl-brutal .words{border:3px dashed #111;background:#fff;padding:8px;color:#111}
+.tpl-brutal .sign>div{border:3px solid #111;min-height:68px;text-align:right;padding:4px 8px}
+.tpl-brutal .ft{border-top:4px solid #111;padding-top:8px;color:#111}
+.tpl-brutal .stamp{top:225px}
+
+/* --- ابر: پس‌زمینه‌ی رنگارنگ نرم و کارت‌های شیشه‌ای روشن --- */
+.tpl-aurora{background:#f6f7fc;padding:20px 22px;overflow:hidden}
+.tpl-aurora>*{position:relative;z-index:1}
+.tpl-aurora .dc{display:block;position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;z-index:0}
+.tpl-aurora .dc b,.tpl-aurora .dc .stub{display:none}
+.tpl-aurora .dc i{display:block;position:absolute;border-radius:50%}
+.tpl-aurora .dc i:nth-of-type(1){width:560px;height:560px;left:-210px;top:-200px;background:radial-gradient(circle,#a5b4fc 0%,rgba(165,180,252,0) 68%)}
+.tpl-aurora .dc i:nth-of-type(2){width:520px;height:520px;right:-200px;bottom:-190px;background:radial-gradient(circle,#fbcfe8 0%,rgba(251,207,232,0) 68%)}
+.tpl-aurora .dc i:nth-of-type(3){width:460px;height:460px;right:-170px;top:-150px;background:radial-gradient(circle,var(--p) 0%,rgba(0,0,0,0) 68%);opacity:.55}
+.tpl-aurora .dc i:nth-of-type(4){width:420px;height:420px;left:-170px;bottom:-170px;background:radial-gradient(circle,#99f6e4 0%,rgba(153,246,228,0) 68%)}
+.tpl-aurora .hd{border:0;padding-bottom:6px}
+.tpl-aurora .hd h2{font-size:20px;color:#1e1b4b}
+.tpl-aurora .hd img{background:#fff;border-radius:16px;padding:5px;box-shadow:0 6px 18px rgba(30,27,75,.12)}
+.tpl-aurora .parties{background:rgba(255,255,255,.78);border:1px solid #fff;border-radius:20px;box-shadow:0 8px 24px rgba(30,27,75,.10);padding:12px 16px}
+.tpl-aurora table{border-collapse:separate;border-spacing:0;background:rgba(255,255,255,.82);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(30,27,75,.10)}
+.tpl-aurora th{background:none;color:var(--p);font-weight:700;padding:10px 4px;border-bottom:2px solid rgba(30,27,75,.08)}
+.tpl-aurora td{border-bottom:1px solid rgba(30,27,75,.06)}
+.tpl-aurora tbody tr:nth-child(even){background:none}
+.tpl-aurora .sum{background:rgba(255,255,255,.85);border-radius:20px;padding:10px 16px;box-shadow:0 8px 24px rgba(30,27,75,.10)}
+.tpl-aurora .sum .gt{background:none;color:var(--p);font-size:21px;border-top:1px solid rgba(30,27,75,.12);border-radius:0;padding:10px 0 4px}
+.tpl-aurora .words{background:rgba(255,255,255,.7);border-radius:14px;padding:8px}
+.tpl-aurora .sign>div{background:rgba(255,255,255,.7);border:1px dashed rgba(30,27,75,.25);border-radius:16px;padding:6px}
+.tpl-aurora .stamp{top:185px}
+
+/* --- سرلوح: قاب ایرانی، ترنج عنوان و گوشه‌های زرین --- */
+.tpl-manuscript{background:#fff;border:10px solid var(--p);padding:28px 28px 24px;overflow:hidden}
+.tpl-manuscript::before{content:"";position:absolute;top:6px;left:6px;right:6px;bottom:6px;border:2px solid #c9a24a;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #c9a24a;pointer-events:none}
+.tpl-manuscript>*{position:relative;z-index:1}
+.tpl-manuscript .dc{display:block;position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;pointer-events:none}
+.tpl-manuscript .dc b,.tpl-manuscript .dc .stub{display:none}
+.tpl-manuscript .dc i{display:block;position:absolute;width:20px;height:20px;background:#c9a24a;border:3px solid #fff;box-shadow:0 0 0 2px #c9a24a;transform:rotate(45deg)}
+.tpl-manuscript .dc i:nth-of-type(1){top:-2px;left:-2px}
+.tpl-manuscript .dc i:nth-of-type(2){top:-2px;right:-2px}
+.tpl-manuscript .dc i:nth-of-type(3){bottom:-2px;left:-2px}
+.tpl-manuscript .dc i:nth-of-type(4){bottom:-2px;right:-2px}
+.tpl-manuscript .hd h2{font-size:20px;color:var(--p)}
+.tpl-manuscript .hd::before{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#c9a24a;transform:rotate(45deg);z-index:2}
+.tpl-manuscript .hd::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;background:linear-gradient(90deg,rgba(201,162,74,0),#c9a24a 25%,#c9a24a 75%,rgba(201,162,74,0))}
+.tpl-manuscript .parties{background:none;border:0;border-bottom:1px solid #c9a24a;border-radius:0;text-align:center}
+.tpl-manuscript th{background:var(--p);color:#fff;font-weight:600;border-bottom:3px solid #c9a24a}
+.tpl-manuscript td{border-bottom:1px solid #eadfc0}
+.tpl-manuscript tbody tr:nth-child(even){background:rgba(201,162,74,.09)}
+.tpl-manuscript .sum .gt{background:var(--p);color:#fff;border:2px solid #c9a24a;border-radius:0;padding:10px 14px;font-size:16px}
+.tpl-manuscript .words{border:1px solid #c9a24a;border-radius:30px;padding:6px 14px;color:#444}
+.tpl-manuscript .sign>div{border-top:0;border-bottom:1px solid #c9a24a}
+.tpl-manuscript .stamp{top:215px}
+
+/* --- سربرگ سه‌ستونه: مشخصات فروشنده | عنوان | شماره و تاریخ --- */
+@media(max-width:520px){.sheet .hd{grid-template-columns:1fr auto}.sheet .ttl{grid-column:1/-1;grid-row:1;justify-self:center;font-size:22px;white-space:nowrap}.sheet .meta{font-size:12px}.sheet .hd h2{font-size:16px}}
+.tpl-poster .bsm{position:relative;z-index:1;color:#fff;margin:0 -24px;padding-top:10px}
+.tpl-poster .hd{position:relative;margin:0 -24px 14px;padding:4px 24px 0;min-height:118px;box-sizing:border-box;border:0;color:#fff;align-items:start}
+.tpl-poster .dc{height:162px}
+.tpl-poster .ttl{color:#fff;font-size:26px;font-weight:800;white-space:nowrap}
+.tpl-poster .meta{color:#fff}
+.tpl-coupon .ttl{background:var(--p);color:#fff;padding:2px 14px;border-radius:6px;font-size:20px}
+.tpl-brutal .bsm{color:#111}
+.tpl-brutal .ttl{justify-self:center;background:var(--p);color:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:3px 14px;font-size:20px;transform:rotate(-2deg)}
+.tpl-aurora .bsm{color:#1e1b4b}
+.tpl-aurora .ttl{font-size:26px}
+.tpl-manuscript .bsm{color:var(--p)}
+.tpl-manuscript .hd{border:0;padding-bottom:18px;margin-bottom:10px;position:relative}
+.tpl-manuscript .ttl{background:var(--p);color:#fff;border:3px double #c9a24a;border-radius:50%;padding:12px 30px;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--p);font-size:20px}
+
+/* --- مخملی: خاکستری میانه با درخشش نرم --- */
+.tpl-silver{background-color:#52565f;background-image:radial-gradient(ellipse at 30% -10%,#7b808b 0%,rgba(123,128,139,0) 60%),radial-gradient(ellipse at 100% 110%,#34373e 0%,rgba(52,55,62,0) 65%);color:#eceef2;padding:20px;overflow:hidden}
+.tpl-silver::before{content:"";position:absolute;width:520px;height:520px;right:-210px;top:-230px;background:radial-gradient(circle,var(--p) 0%,rgba(0,0,0,0) 68%);opacity:.4}
+.tpl-silver>*{position:relative;z-index:1}
+.tpl-silver .dc{display:block;position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;overflow:hidden}
+.tpl-silver .dc .bgno{position:absolute;left:-6px;bottom:30px;font-size:230px;line-height:1;font-weight:800;color:#fff;opacity:.05}
+.tpl-silver .dc .stub{display:none}
+.tpl-silver .bsm{color:rgba(255,255,255,.88)}
+.tpl-silver .hd{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.tpl-silver .hd h2{color:#fff;font-size:19px}
+.tpl-silver .hd img{background:#fff;border-radius:12px;padding:5px}
+.tpl-silver .ttl{color:#fff;font-size:24px}
+.tpl-silver .meta{color:#e6e8ee}
+.tpl-silver .parties{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:14px;color:#eceef2;padding:10px 14px}
+.tpl-silver table{background:rgba(255,255,255,.07);border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.tpl-silver th{background:rgba(255,255,255,.09);color:rgba(255,255,255,.7);font-weight:600;border-bottom:1px solid rgba(255,255,255,.15)}
+.tpl-silver td{border-bottom:1px solid rgba(255,255,255,.08);color:#eceef2}
+.tpl-silver td:first-child{color:rgba(255,255,255,.45)}
+.tpl-silver tbody tr:nth-child(even){background:none}
+.tpl-silver .sum{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:8px 14px}
+.tpl-silver .sum .gt{background:var(--p);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:11px 16px;font-size:17px;margin:6px 0}
+.tpl-silver .words{color:rgba(255,255,255,.68)}
+.tpl-silver .sign>div{border-top:1px solid rgba(255,255,255,.4);color:rgba(255,255,255,.72)}
+.tpl-silver .ft{color:rgba(255,255,255,.58)}
+.tpl-silver .stamp{top:190px}
+
+/* ===================== پرداخت‌ها، تقویم، قفل ===================== */
+#toast{z-index:60}
+.pay{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.pay .x{background:none;border:0;color:var(--red);font-size:20px;padding:4px 8px;font-family:inherit}
+.cal-btn{width:auto;flex:none;background:#e2e8f0;border:0;border-radius:10px;padding:0 12px;margin-top:4px;font-size:18px;height:44px}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:10px}
+.cgrid button{font-family:inherit;font-size:15px;padding:9px 0;border:0;border-radius:10px;background:#f1f5f4;color:var(--tx)}
+.cgrid button.td{box-shadow:inset 0 0 0 2px var(--p2)}
+.cgrid button.on{background:var(--p);color:#fff}
+body.locked main,body.locked header,body.locked #tabs,body.locked #fab{visibility:hidden}
+#lock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:25;background:linear-gradient(160deg,var(--p),#0b3f3a);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px}
+.pin{text-align:center;width:min(320px,90vw)}
+.pin h3{margin:0 0 6px}
+.pin .sub{color:inherit;opacity:.85;min-height:20px}
+.dots{display:flex;gap:14px;justify-content:center;margin:18px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;display:block}
+.dots i.on{background:currentColor}
+.dots.bad{animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.keys button{font-family:inherit;font-size:24px;padding:14px 0;border:0;border-radius:16px;background:rgba(127,127,127,.18);color:inherit}
+#lock .forgot{display:inline-block;margin-top:18px;color:#fff;opacity:.8;font-size:13px}
+.dlg .pin{color:var(--tx)}
+.keys{direction:ltr}
+
+.chk{background-color:#fff;background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,#fff 25%,#fff 75%,#ddd 75%);background-size:14px 14px;background-position:0 0,7px 7px;vertical-align:middle}
+
+/* ردیف‌های خدمات / خرید */
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;font-family:inherit;font-size:13px;padding:7px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--mu)}
+.seg button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.sheet tr.grp td{text-align:right;font-weight:700;background:rgba(127,127,127,.14);color:inherit;border-bottom:0}
+
+/* ===================== صورت‌حساب و رسید ===================== */
+.tpl-stmt{padding:24px}
+.tpl-stmt td:nth-child(2){text-align:center}
+.tpl-stmt td:nth-child(3){text-align:right}
+.tpl-stmt td:nth-child(n+4){white-space:nowrap}
+.tpl-stmt tbody tr:nth-child(even){background:#f8fafc}
+.tpl-rcpt{padding:24px}
+.tpl-rcpt .rbox{text-align:center;border:2px dashed var(--p);border-radius:14px;padding:14px;margin:12px 0}
+.tpl-rcpt .rl{color:var(--mu);font-size:12px}
+.tpl-rcpt .ra{font-size:28px;font-weight:800;color:var(--p);margin:4px 0}
+.tpl-rcpt .rw{color:var(--mu);font-size:12px}
+.sheet.pdfmode.tpl-rcpt{min-height:0}
+@media(max-width:520px){.tpl-stmt{font-size:11.5px;padding:16px}.tpl-stmt th,.tpl-stmt td{padding:5px 2px}}
+
+/* ===================== چهار طرح شاخص سوم ===================== */
+/* --- نقشه: کاغذ شطرنجی مهندسی، سربرگ به شکل کادر مشخصات نقشه --- */
+.tpl-blueprint{background-color:#f9fbfe;background-image:linear-gradient(rgba(71,85,105,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(71,85,105,.14) 1px,transparent 1px),linear-gradient(rgba(71,85,105,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(71,85,105,.055) 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px;padding:30px 36px;overflow:hidden;color:#0f172a}
+.tpl-blueprint>*{position:relative;z-index:1}
+.tpl-blueprint .dc{display:block;position:absolute;left:0;right:0;top:0;bottom:0;z-index:0}
+.tpl-blueprint .dc b,.tpl-blueprint .dc .stub{display:none}
+.tpl-blueprint .dc i{display:block;position:absolute;width:26px;height:26px}
+.tpl-blueprint .dc i:nth-of-type(1){left:14px;top:14px;border-top:3px solid var(--p);border-left:3px solid var(--p)}
+.tpl-blueprint .dc i:nth-of-type(2){right:14px;top:14px;border-top:3px solid var(--p);border-right:3px solid var(--p)}
+.tpl-blueprint .dc i:nth-of-type(3){left:14px;bottom:14px;border-bottom:3px solid var(--p);border-left:3px solid var(--p)}
+.tpl-blueprint .dc i:nth-of-type(4){right:14px;bottom:14px;border-bottom:3px solid var(--p);border-right:3px solid var(--p)}
+.tpl-blueprint .bsm{color:#334155;font-size:13px}
+.tpl-blueprint .hd{grid-template-columns:1.5fr 1fr 1fr;gap:0;align-items:stretch;background:#fff;border:2px solid var(--p);padding:0;margin-bottom:10px}
+.tpl-blueprint .hd>*{padding:7px 12px}
+.tpl-blueprint .hd .biz{border-inline-end:2px solid var(--p)}
+.tpl-blueprint .hd h2{font-size:17px;color:#0f172a}
+.tpl-blueprint .ttl{display:flex;align-items:center;justify-content:center;border-inline-end:2px solid var(--p);font-size:22px;color:var(--p)}
+.tpl-blueprint .meta{align-self:center;justify-self:stretch;font-size:13px}
+.tpl-blueprint .parties{background:#fff;border:2px solid var(--p);border-radius:0;padding:10px 14px}
+.tpl-blueprint table{background:#fff;border:2px solid var(--p)}
+.tpl-blueprint th{background:var(--p);color:#fff;font-weight:600;border:1px solid var(--p)}
+.tpl-blueprint td{border:1px solid #cdd6e3}
+.tpl-blueprint td:first-child{background:#f1f5f9;color:#475569;font-weight:700}
+.tpl-blueprint tbody tr:nth-child(even){background:none}
+.tpl-blueprint .sum{background:#fff;border:2px solid var(--p);padding:6px 12px;width:58%}
+.tpl-blueprint .sum .gt{background:var(--p);color:#fff;border-radius:0;font-size:16px;padding:10px 12px;margin:8px -12px -6px}
+.tpl-blueprint .words{background:#fff;border:1px dashed var(--p);padding:6px;color:#475569}
+.tpl-blueprint .sign>div{background:#fff;border:2px solid var(--p);padding:6px 8px;text-align:right}
+.tpl-blueprint .sign .st{border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+.tpl-blueprint .ft{background:#fff;border:1px solid #cdd6e3;padding:6px 10px;color:#475569;margin-top:12px}
+.tpl-blueprint .stamp{top:215px}
+@media(max-width:520px){.tpl-blueprint{padding:30px 22px}.tpl-blueprint .hd{grid-template-columns:1fr auto}.tpl-blueprint .ttl{border-inline-end:0;border-bottom:2px solid var(--p)}.tpl-blueprint .sum{width:100%}}
+
+/* --- باهاوس: ترکیب اشکال هندسی و خط‌های ضخیم مشکی --- */
+.tpl-bauhaus{background:#fffdf7;padding:30px 30px 28px;overflow:hidden;color:#111}
+.tpl-bauhaus>*{position:relative;z-index:1}
+.tpl-bauhaus .dc{display:block;position:absolute;left:0;top:0;width:210px;height:176px;z-index:0}
+.tpl-bauhaus .dc b,.tpl-bauhaus .dc .stub{display:none}
+.tpl-bauhaus .dc i{display:block;position:absolute}
+.tpl-bauhaus .dc i:nth-of-type(1){left:20px;top:30px;width:84px;height:84px;border-radius:50%;background:var(--p)}
+.tpl-bauhaus .dc i:nth-of-type(2){left:64px;top:62px;width:64px;height:64px;background:#f2b705}
+.tpl-bauhaus .dc i:nth-of-type(3){left:22px;top:120px;width:92px;height:46px;border-radius:92px 92px 0 0;background:#e63946}
+.tpl-bauhaus .dc i:nth-of-type(4){left:122px;top:112px;width:0;height:0;border-left:32px solid transparent;border-right:32px solid transparent;border-bottom:54px solid #111}
+.tpl-bauhaus .bsm{font-weight:700}
+.tpl-bauhaus .hd{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:2px;border:0;border-bottom:6px solid #111;padding:0 0 10px 220px;min-height:150px;margin-bottom:10px}
+.tpl-bauhaus .ttl{grid-column:1/-1;grid-row:1;justify-self:start;font-size:32px;font-weight:700;color:#111;line-height:1.25;white-space:nowrap}
+.tpl-bauhaus .biz{grid-column:1;grid-row:2}
+.tpl-bauhaus .meta{grid-column:2;grid-row:2;justify-self:end;text-align:left;font-weight:600}
+.tpl-bauhaus .hd h2{color:#111;font-size:19px}
+.tpl-bauhaus .parties{background:none;border:0;border-top:3px solid #111;border-bottom:1px solid #111;border-radius:0;padding:8px 0}
+.tpl-bauhaus th{background:#111;color:#fff;font-weight:700}
+.tpl-bauhaus td{border-bottom:1px solid #111}
+.tpl-bauhaus td:first-child{font-weight:700;color:var(--p)}
+.tpl-bauhaus tbody tr:nth-child(even){background:none}
+.tpl-bauhaus .sum .gt{background:#111;color:#f2b705;border-radius:0;font-size:18px;padding:12px 14px;border-bottom:6px solid var(--p)}
+.tpl-bauhaus .sign>div{border-top:3px solid #111}
+.tpl-bauhaus .ft{border-top:1px solid #111;padding-top:8px}
+.tpl-bauhaus .stamp{top:215px}
+@media(max-width:520px){.tpl-bauhaus .dc{transform:scale(.62);transform-origin:top left}.tpl-bauhaus .hd{padding-left:136px;min-height:112px}.tpl-bauhaus .ttl{font-size:22px;white-space:normal;justify-self:start}.tpl-bauhaus .stamp{top:190px}}
+
+/* --- کارت: مبلغ نهایی روی کارت گرادیانی بزرگ --- */
+.tpl-card{background:#eef1f6;padding:16px;overflow:hidden;display:flex;flex-direction:column;color:#0f172a}
+.tpl-card .bsm{order:-3;color:#475569;font-weight:600}
+.tpl-card .hd{order:-2;border:0;padding:0 0 8px;margin:0}
+.tpl-card .hd h2{color:#0f172a}
+.tpl-card .ttl{color:#0f172a;font-size:22px}
+.tpl-card .dc{order:-1;display:block;position:relative;border-radius:22px;padding:10px 22px 8px;min-height:98px;margin-bottom:8px;overflow:hidden;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,.30) 100%),var(--p)}
+.tpl-card .dc i{display:block;position:absolute}
+.tpl-card .dc i:nth-of-type(1){left:22px;top:14px;width:46px;height:36px;border-radius:7px;background:linear-gradient(135deg,#f7e7a8,#d4a93c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.tpl-card .dc i:nth-of-type(2){left:22px;top:31px;width:46px;height:2px;background:rgba(0,0,0,.22)}
+.tpl-card .dc i:nth-of-type(3){right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+.tpl-card .dc i:nth-of-type(4){left:-50px;bottom:-100px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08)}
+.tpl-card .dc .stub{position:relative;margin-top:16px;text-align:right}
+.tpl-card .dc .stub small{display:block;opacity:.88;font-size:12px}
+.tpl-card .dc .stub b{display:block;font-size:28px;font-weight:700;line-height:1.3}
+.tpl-card .dc .stub b::after{content:" ریال";font-size:15px;font-weight:500}
+.tpl-card .dc .bgno{position:absolute;left:22px;bottom:10px;font-size:20px;font-weight:600;opacity:.92;letter-spacing:3px}
+.tpl-card .parties{background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.tpl-card table{border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.tpl-card th{background:#f4f6fa;color:#64748b;font-weight:600}
+.tpl-card td{border-bottom:1px solid #eef1f6}
+.tpl-card tbody tr:nth-child(even){background:none}
+.tpl-card .sum{background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.tpl-card .sum .gt{background:none;color:var(--p);font-size:19px;border-top:1px solid #e2e8f0;border-radius:0;padding:10px 0 4px}
+.tpl-card .words{color:#64748b}
+.tpl-card .sign>div{background:#fff;border:0;border-radius:16px;padding:8px 10px;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.tpl-card .stamp{top:298px}
+@media(max-width:520px){.tpl-card .stamp{top:285px}}
+
+/* --- رسید قدیمی: کاغذ کاهی، لبه‌ی دندانه‌دار، خط‌چین و دو خط --- */
+.tpl-retro{background:#fbf4e4;color:#2b2418;padding:30px 64px;overflow:hidden;display:flex;flex-direction:column}
+.tpl-retro .dc{display:block;position:absolute;left:0;right:0;top:0;bottom:0;z-index:2;pointer-events:none}
+.tpl-retro .dc b,.tpl-retro .dc .stub{display:none}
+.tpl-retro .dc i:nth-of-type(1),.tpl-retro .dc i:nth-of-type(2){display:block;position:absolute;left:0;right:0;height:18px;background-size:18px 18px;background-position:-9px 0,-9px 0}
+.tpl-retro .dc i:nth-of-type(1){top:0;background-image:linear-gradient(135deg,#fff 25%,transparent 25%),linear-gradient(225deg,#fff 25%,transparent 25%)}
+.tpl-retro .dc i:nth-of-type(2){bottom:0;background-image:linear-gradient(45deg,#fff 25%,transparent 25%),linear-gradient(315deg,#fff 25%,transparent 25%)}
+.tpl-retro .bsm{color:#2b2418}
+.tpl-retro .hd{display:block;text-align:center;border:0;border-bottom:2px dashed #2b2418;padding-bottom:8px;margin-bottom:8px}
+.tpl-retro .hd h2{font-size:22px;color:#2b2418}
+.tpl-retro .biz{margin-bottom:2px;display:flex;flex-wrap:wrap;justify-content:center;column-gap:14px}
+.tpl-retro .biz img{flex-basis:100%;max-height:38px;margin:0 auto 2px;object-fit:contain}
+.tpl-retro .biz h2{flex-basis:100%;margin-bottom:2px}
+.tpl-retro .ttl{display:block;margin:4px 0;padding:3px 0;border-top:3px double #2b2418;border-bottom:3px double #2b2418;color:var(--p);font-size:21px}
+.tpl-retro .meta{justify-self:auto;display:flex;justify-content:center;gap:18px;margin-top:2px}
+.tpl-retro .meta br{display:none}
+.tpl-retro .parties{background:none;border:0;border-bottom:2px dashed #2b2418;border-radius:0;text-align:center;padding:4px 0 8px}
+.tpl-retro th{background:none;color:#2b2418;font-weight:700;border-top:2px solid #2b2418;border-bottom:2px solid #2b2418}
+.tpl-retro td{border-bottom:1px dotted #7a6f58}
+.tpl-retro tbody tr:nth-child(even){background:none}
+.tpl-retro .sum{width:100%;min-width:0}
+.tpl-retro .sum div:not(.gt){border-bottom:1px dotted #7a6f58}
+.tpl-retro .sum .gt{background:none;color:#2b2418;border-top:3px double #2b2418;border-bottom:3px double #2b2418;border-radius:0;font-size:21px;padding:8px 0;margin-top:8px}
+.tpl-retro .words{border:1px dashed #2b2418;padding:5px;margin:8px 0}
+.tpl-retro .sign>div{border-top:1px dashed #2b2418}
+.tpl-retro .ft{text-align:center;border-top:2px dashed #2b2418;padding-top:8px}
+.tpl-retro .ft::before{content:"★ ★ ★";display:block;color:var(--p);margin-bottom:4px}
+.tpl-retro .stamp{top:215px;left:40px}
+@media(max-width:520px){.tpl-retro{padding:34px 24px}.tpl-retro .stamp{top:250px;left:14px}}
+
+/* چاپ مرورگر: بلوک‌ها وسط صفحه بریده نشوند */
+@media print{.sheet .hd,.sheet .parties,.sheet tr,.sheet .sum,.sheet .words,.sheet .sign,.sheet .ft{break-inside:avoid;page-break-inside:avoid}.sheet thead{display:table-header-group}}
+.tpl-card .hd img{max-height:38px}
+
+/* --- لوگوی درشت در سربرگ (لوگو | عبارت و عنوان وسط | تاریخ و شماره) --- */
+.sheet .hd.big{grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.sheet .biz.big img{display:block;width:auto;height:auto;max-width:150px;max-height:112px;border-radius:12px;margin:0}
+.sheet .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.sheet .mid .bsm{margin:0}
+.sheet .addr{text-align:center;font-size:12px;color:var(--mu);margin:-2px 0 10px}
+.tpl-manuscript .hd.big{padding-bottom:20px}
+@media(max-width:520px){.sheet .biz.big img{max-width:96px;max-height:76px}.sheet .hd.big{gap:8px}.sheet .hd.big .ttl{font-size:16px}.tpl-manuscript .hd.big .ttl{padding:9px 16px;font-size:15px}}
+
+/* ===================== فشرده‌سازی سربرگ‌ها (جای بیشتر برای ردیف‌های کالا) ===================== */
+@media(min-width:521px){
+.sheet .sign>div{min-height:80px}
+.sheet .sign .sims{min-height:50px;gap:12px}
+.sheet .sign img.stp,.sheet .sign img.si{max-height:54px}
+.sheet .hd{padding-bottom:8px;margin-bottom:8px}
+.sheet .bsm{margin-bottom:4px}
+.tpl-poster .dc{height:150px}
+.tpl-poster .dc .bgno{font-size:104px;bottom:-26px}
+.tpl-poster .bsm{padding-top:10px}
+.tpl-poster .hd{min-height:118px;padding-top:6px;margin-bottom:14px}
+.tpl-poster .ttl{font-size:26px}
+.tpl-poster .stamp{top:190px}
+.tpl-silver{padding:18px 22px}
+.tpl-silver .hd{padding:10px 16px;margin-bottom:10px}
+.tpl-silver .stamp{top:135px}
+.tpl-coupon{padding:18px 22px 18px 158px}
+.tpl-coupon .stamp{top:135px}
+.tpl-brutal{padding:32px 24px 30px}
+.tpl-brutal .hd{margin-bottom:10px}
+.tpl-brutal .ttl{font-size:21px;padding:3px 14px;margin:0 0 6px 5px}
+.tpl-brutal .parties{margin-bottom:12px;padding:8px 12px}
+.tpl-brutal .sign>div{min-height:70px}
+.tpl-brutal .stamp{top:150px}
+.tpl-aurora{padding:20px 22px}
+.tpl-aurora .ttl{font-size:23px}
+.tpl-aurora .stamp{top:135px}
+.tpl-manuscript{padding:32px 28px 28px}
+.tpl-manuscript .hd{padding-bottom:20px;margin-bottom:10px}
+.tpl-manuscript .ttl{padding:14px 30px;font-size:19px}
+.tpl-manuscript .stamp{top:190px}
+.tpl-blueprint{padding:34px}
+.tpl-blueprint .hd{margin-bottom:10px}
+.tpl-blueprint .hd>*{padding:8px 12px}
+.tpl-blueprint .stamp{top:165px}
+.tpl-bauhaus{padding:24px 30px 26px}
+.tpl-bauhaus .dc{transform:scale(.66);transform-origin:top left}
+.tpl-bauhaus .hd{min-height:150px;padding:2px 0 12px 205px;margin-bottom:12px}
+.tpl-bauhaus .ttl{font-size:32px}
+.tpl-bauhaus .stamp{top:215px}
+.tpl-card{padding:18px 22px}
+.tpl-card .hd{padding-bottom:10px}
+.tpl-card .dc{min-height:116px;padding:16px 22px 14px;margin-bottom:10px}
+.tpl-card .dc .stub{margin-top:20px}
+.tpl-card .dc .stub b{font-size:30px}
+.tpl-card .stamp{top:300px}
+.tpl-retro{padding:34px 64px}
+.tpl-retro .hd h2{font-size:21px}
+.tpl-retro .biz{margin-bottom:4px}
+.tpl-retro .ttl{margin:4px 0;padding:3px 0;font-size:19px}
+.tpl-retro .parties{padding:4px 0 8px}
+.tpl-retro .stamp{top:250px}
+}
+/* چاپ مستقیم مرورگر: بلوک‌ها وسط صفحه شکسته نشوند */
+@media print{.sheet tr,.sheet .parties,.sheet .sum,.sheet .words,.sheet .sign,.sheet .ft{break-inside:avoid;page-break-inside:avoid}.sheet .sum,.sheet .words{break-after:avoid;page-break-after:avoid}.sheet .sign{break-before:avoid;page-break-before:avoid}}

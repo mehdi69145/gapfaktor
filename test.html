@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تست برنامه - فاکتورساز</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Vazir, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-section {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin: 0 0 15px 0;
+      color: #0f766e;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 10px;
+    }
+    .test-item {
+      padding: 10px;
+      margin: 8px 0;
+      background: #f9f9f9;
+      border-radius: 4px;
+      border-right: 3px solid #14b8a6;
+    }
+    button {
+      background: #0f766e;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #0d5d57;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧪 تست برنامه فاکتورساز</h1>
+
+<div class="test-section">
+  <h2>بررسی پایگاه‌داده</h2>
+  <button onclick="testDatabase()">🔍 تست اتصال IndexedDB</button>
+  <div id="db-result"></div>
+</div>
+
+<div class="test-section">
+  <h2>تست مشتریان</h2>
+  <button onclick="testCustomers()">➕ افزودن مشتری تست</button>
+  <button onclick="testListCustomers()">📋 لیست مشتریان</button>
+  <div id="customers-result"></div>
+</div>
+
+<div class="test-section">
+  <h2>تست محصولات</h2>
+  <button onclick="testProducts()">➕ افزودن محصول تست</button>
+  <button onclick="testListProducts()">📋 لیست محصولات</button>
+  <div id="products-result"></div>
+</div>
+
+<div class="test-section">
+  <h2>تست فاکتورها</h2>
+  <button onclick="testInvoices()">➕ افزودن فاکتور تست</button>
+  <button onclick="testListInvoices()">📋 لیست فاکتورها</button>
+  <div id="invoices-result"></div>
+</div>
+
+<div class="test-section">
+  <h2>بارگذاری برنامه</h2>
+  <button onclick="goToApp()">🚀 بارگذاری برنامه اصلی</button>
+  <p class="sub" style="color: #666; margin-top: 10px;">
+    پس از تست، روی دکمه بالا کلیک کنید تا برنامه اصلی بارگذاری شود.
+  </p>
+</div>
+
+<script type="module">
+  // Import modules
+  import { initDB } from './js/db.js';
+  import * as api from './js/api.js';
+  import * as util from './js/util.js';
+
+  // Test Database
+  window.testDatabase = async function() {
+    const result = document.getElementById('db-result');
+    try {
+      await initDB();
+      result.innerHTML = '<div class="status success">✅ پایگاه‌داده متصل شد</div>';
+      console.log('✓ DB Connected');
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+      console.error('✗ DB Error:', error);
+    }
+  };
+
+  // Test Customers
+  window.testCustomers = async function() {
+    const result = document.getElementById('customers-result');
+    try {
+      await initDB();
+      const customer = {
+        name: 'مشتری تست ' + Date.now(),
+        phone: '09120000000',
+        email: 'test@example.com',
+        address: 'آدرس تست',
+        notes: 'یادداشت تست'
+      };
+      const id = await api.customers.add(customer);
+      result.innerHTML = `<div class="status success">✅ مشتری افزوده شد (ID: ${id})</div>`;
+      console.log('✓ Customer added:', id);
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+      console.error('✗ Error:', error);
+    }
+  };
+
+  window.testListCustomers = async function() {
+    const result = document.getElementById('customers-result');
+    try {
+      await initDB();
+      const customers = await api.customers.getAll();
+      let html = `<div class="status info">📊 ${customers.length} مشتری یافت شد:<br><br>`;
+      customers.forEach(c => {
+        html += `<div class="test-item">
+          <strong>${c.name}</strong><br>
+          📱 ${c.phone || '-'}<br>
+          📧 ${c.email || '-'}
+        </div>`;
+      });
+      html += '</div>';
+      result.innerHTML = html;
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+    }
+  };
+
+  // Test Products
+  window.testProducts = async function() {
+    const result = document.getElementById('products-result');
+    try {
+      await initDB();
+      const product = {
+        name: 'محصول تست ' + Date.now(),
+        description: 'توضیح تست',
+        price: 100000,
+        quantity: 50,
+        unit: 'عدد'
+      };
+      const id = await api.products.add(product);
+      result.innerHTML = `<div class="status success">✅ محصول افزوده شد (ID: ${id})</div>`;
+      console.log('✓ Product added:', id);
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+      console.error('✗ Error:', error);
+    }
+  };
+
+  window.testListProducts = async function() {
+    const result = document.getElementById('products-result');
+    try {
+      await initDB();
+      const products = await api.products.getAll();
+      let html = `<div class="status info">📊 ${products.length} محصول یافت شد:<br><br>`;
+      products.forEach(p => {
+        html += `<div class="test-item">
+          <strong>${p.name}</strong><br>
+          💰 ${util.formatMoney(p.price)} / ${p.unit}
+        </div>`;
+      });
+      html += '</div>';
+      result.innerHTML = html;
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+    }
+  };
+
+  // Test Invoices
+  window.testInvoices = async function() {
+    const result = document.getElementById('invoices-result');
+    try {
+      await initDB();
+      
+      // Get or create customer
+      let customers = await api.customers.getAll();
+      let customerId;
+      if (customers.length === 0) {
+        customerId = await api.customers.add({
+          name: 'مشتری پیش‌فرض',
+          phone: '09120000000'
+        });
+      } else {
+        customerId = customers[0].id;
+      }
+
+      // Get or create product
+      let products = await api.products.getAll();
+      let productId;
+      if (products.length === 0) {
+        productId = await api.products.add({
+          name: 'محصول پیش‌فرض',
+          price: 50000,
+          quantity: 100,
+          unit: 'عدد'
+        });
+      } else {
+        productId = products[0].id;
+      }
+
+      // Create invoice
+      const invoiceId = await api.invoices.add({
+        customerId,
+        date: util.todayGregorian(),
+        status: 'draft',
+        notes: 'فاکتور تست',
+        discount: 0,
+        tax: 0
+      });
+
+      // Add item
+      await api.items.add({
+        invoiceId,
+        productId,
+        description: 'آیتم تست',
+        quantity: 5,
+        price: 50000
+      });
+
+      // Calculate total
+      await api.calculateInvoiceTotal(invoiceId);
+
+      result.innerHTML = `<div class="status success">✅ فاکتور ایجاد شد (ID: ${invoiceId})</div>`;
+      console.log('✓ Invoice created:', invoiceId);
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+      console.error('✗ Error:', error);
+    }
+  };
+
+  window.testListInvoices = async function() {
+    const result = document.getElementById('invoices-result');
+    try {
+      await initDB();
+      const invoices = await api.invoices.getAll();
+      let html = `<div class="status info">📊 ${invoices.length} فاکتور یافت شد:<br><br>`;
+      invoices.forEach(inv => {
+        html += `<div class="test-item">
+          <strong>فاکتور #${util.generateInvoiceNumber(inv.id)}</strong><br>
+          📅 ${util.formatDate(inv.date)}<br>
+          💰 ${util.formatMoney(inv.total)}<br>
+          🏷️ ${inv.status}
+        </div>`;
+      });
+      html += '</div>';
+      result.innerHTML = html;
+    } catch (error) {
+      result.innerHTML = `<div class="status error">❌ خطا: ${error.message}</div>`;
+    }
+  };
+
+  window.goToApp = function() {
+    window.location.href = 'index.html';
+  };
+</script>
+
+</body>
+</html>
